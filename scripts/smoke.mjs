@@ -35,7 +35,7 @@ try {
     date: today,
   });
   created.push(["income", income.item.id]);
-  assert(income.xpGained === 20, `опыт дохода ${income.xpGained}`);
+  assert(income.xpGained === 500, `опыт дохода ${income.xpGained}`);
 
   const passive = await req("POST", "/api/income", {
     amount: 30000,
@@ -44,7 +44,7 @@ try {
     date: today,
   });
   created.push(["income", passive.item.id]);
-  assert(passive.xpGained === 28, `опыт пассивного ${passive.xpGained}`);
+  assert(passive.xpGained === 300, `опыт пассивного ${passive.xpGained}`);
 
   const debt = await req("POST", "/api/debts", {
     counterparty: "Ивану",
@@ -84,10 +84,10 @@ try {
   assert(yesterday.matches.some((item) => item.id === workout.item.id), "тренировка за дату");
 
   const removed = await req("DELETE", `/api/income/${income.item.id}`);
-  assert(removed.xpRemoved === 20, "снятие опыта");
+  assert(removed.xpRemoved === 500, "снятие опыта");
 
   const summary = await req("GET", "/api/summary");
-  assert(summary.level.total === 28 + 5 + 100 + 10 + 80 + 24, `сумма опыта ${summary.level.total}`);
+  assert(summary.level.total === 300 + 5 + 100 + 10 + 80 + 24, `сумма опыта ${summary.level.total}`);
   assert(summary.finance.passiveMonth === 30000, "пассивный доход месяца");
 
   await req("DELETE", `/api/budget?month=${month}`);

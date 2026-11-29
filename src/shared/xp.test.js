@@ -3,9 +3,11 @@ import test from "node:test";
 import { levelFromXp, xpForIncome, xpForWorkout, xpToAdvance } from "./xp.js";
 
 test("опыт за доход и тренировку", () => {
-  assert.equal(xpForIncome(50000, "active"), 20);
-  assert.equal(xpForIncome(50000, "passive"), 30);
-  assert.equal(xpForIncome(1_000_000, "active"), 65);
+  assert.equal(xpForIncome(50000, "active"), 500);
+  assert.equal(xpForIncome(50000, "passive"), 500);
+  assert.equal(xpForIncome(1_000_000), 10000);
+  assert.equal(xpForIncome(150), 1);
+  assert.equal(xpForIncome(99), 0);
   assert.equal(xpForWorkout(40), 24);
   assert.equal(xpForWorkout(400), 50);
   assert.equal(xpForWorkout(0), 0);

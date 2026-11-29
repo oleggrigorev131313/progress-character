@@ -1,9 +1,6 @@
 /** XP awards. Whole rubles and whole minutes. See README for the same rules in Russian. */
 export const XP = {
-  incomeBase: 15,
-  passiveBase: 25,
-  per10k: 1,
-  per10kCap: 50,
+  incomePer100: 1,
   workoutBase: 20,
   per10min: 1,
   per10minCap: 30,
@@ -18,10 +15,10 @@ export function xpToAdvance(level) {
   return 100 + (level - 1) * 50;
 }
 
-export function xpForIncome(amount, type) {
-  const base = type === "passive" ? XP.passiveBase : XP.incomeBase;
-  const bonus = Math.min(XP.per10kCap, Math.floor(Number(amount) / 10000) * XP.per10k);
-  return base + Math.max(0, bonus);
+/** 1 XP per 100 ₽, same for active and passive. 50 000 ₽ → 500 XP. */
+export function xpForIncome(amount) {
+  const rubles = Math.max(0, Math.round(Number(amount) || 0));
+  return Math.floor(rubles / 100) * XP.incomePer100;
 }
 
 export function xpForWorkout(durationMin) {
