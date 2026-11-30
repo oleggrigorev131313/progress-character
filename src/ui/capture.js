@@ -6,9 +6,11 @@ import { icon } from "./icons.js";
 
 export function renderCapture({ autoStart = false } = {}) {
   const live = el("p", { class: "capture-live", text: "Нажмите, чтобы говорить" });
-  const status = el("p", { class: "muted", text: "" });
+  const status = el("p", { class: "muted capture-status", text: "" });
+  const transcript = el("div", { class: "capture-transcript", "aria-live": "polite" }, live, status);
   const button = el("button", { class: "capture-mic", type: "button", "aria-label": "Записать заметку" }, icon("mic"));
-  const root = el("div", { class: "capture" }, live, button, status);
+  const dock = el("div", { class: "capture-dock" }, button);
+  const root = el("div", { class: "capture" }, transcript, dock);
   const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
   let recognition = null;
   let listening = false;
@@ -16,10 +18,19 @@ export function renderCapture({ autoStart = false } = {}) {
   let recordedAt = "";
   let wantListen = false;
 
+  function scrollTranscript() {
+    requestAnimationFrame(() => {
+      transcript.scrollTop = transcript.scrollHeight;
+    });
+  }
+
   function paint(text) {
     live.textContent = text || (listening ? "Слушаю…" : "Нажмите и скажите, что произошло");
+    root.classList.toggle("is-recording", listening);
     button.classList.toggle("is-live", listening);
     button.setAttribute("aria-pressed", listening ? "true" : "false");
+    button.setAttribute("aria-label", listening ? "Остановить запись" : "Записать заметку");
+    scrollTranscript();
   }
 
   async function save(text) {
@@ -36,9 +47,11 @@ export function renderCapture({ autoStart = false } = {}) {
       xpNote(result.fallback ? "Заметка сохранена без разбора" : "Заметка разобрана", result.xpGained || 0);
       status.textContent = lines;
       live.textContent = note;
+      scrollTranscript();
       document.dispatchEvent(new CustomEvent("data-changed"));
     } catch (error) {
       status.textContent = error.message;
+      scrollTranscript();
     } finally {
       button.disabled = false;
     }
@@ -124,7 +137,9 @@ export function renderCapture({ autoStart = false } = {}) {
       recordedAt = recordedAt || samaraStamp();
       save(input.value);
     });
-    root.append(input, saveButton);
+    transcript.append(input);
+    dock.append(saveButton);
+    scrollTranscript();
   }
 
   button.addEventListener("click", () => {
