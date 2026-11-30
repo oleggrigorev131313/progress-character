@@ -370,6 +370,69 @@ input, select {
   .row { flex-direction: column; align-items: flex-start; }
   .level-num { font-size: 64px; }
 }
+.quick-fab {
+  position: fixed;
+  z-index: 28;
+  right: 28px;
+  bottom: 28px;
+  width: 68px;
+  height: 68px;
+  border: 0;
+  border-radius: 50%;
+  color: white;
+  background: radial-gradient(circle at 35% 30%, #b7f3ff, #1d6dff 60%, #123eae);
+  box-shadow: 0 0 28px rgba(47, 140, 255, 0.7);
+}
+.quick-fab svg { width: 28px; height: 28px; }
+.quick-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 32;
+  display: grid;
+  place-items: end center;
+  padding: 18px;
+  background: rgba(4, 8, 16, 0.62);
+}
+.quick-sheet-card, .capture, .analysis, .timeline {
+  width: min(560px, 100%);
+}
+.quick-sheet-card, .analysis {
+  padding: 16px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: #101a2e;
+}
+.capture { display: grid; justify-items: center; gap: 12px; padding: 12px 0 4px; }
+.capture-live { margin: 0; min-height: 48px; text-align: center; font-size: 18px; }
+.capture-mic {
+  width: 92px;
+  height: 92px;
+  border: 0;
+  border-radius: 50%;
+  color: white;
+  background: radial-gradient(circle at 35% 30%, #b7f3ff, #1d6dff 62%, #123eae);
+  box-shadow: 0 0 32px rgba(47, 140, 255, 0.65);
+}
+.capture-mic svg { width: 36px; height: 36px; }
+.capture-mic.is-live { box-shadow: 0 0 0 10px rgba(62, 203, 255, 0.16), 0 0 36px rgba(47, 140, 255, 0.85); }
+.capture-text { width: 100%; min-height: 96px; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: #0b1322; }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.folders { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin: 12px 0; }
+.folder {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(16, 26, 46, 0.7);
+}
+.folder.is-on { border-color: rgba(62, 203, 255, 0.7); }
+.analysis-text { white-space: pre-wrap; margin: 8px 0 0; font-family: inherit; }
+.journal-item { align-items: flex-start; }
+@media (max-width: 860px) {
+  .quick-fab { right: 16px; bottom: 16px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }

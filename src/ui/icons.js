@@ -20,6 +20,7 @@ export function icon(name) {
     chart: `<path ${stroke} d="M4 19h16"/><path ${stroke} d="M7 16V9M12 16V5M17 16v-4"/>`,
     calendar: `<rect ${stroke} x="4" y="5" width="16" height="14" rx="2"/><path ${stroke} d="M8 3.5V7M16 3.5V7M4 10h16"/>`,
     sparkle: `<path ${stroke} d="M12 3.2 13.2 8.8 18.8 10 13.2 11.2 12 16.8 10.8 11.2 5.2 10 10.8 8.8Z"/>`,
+    journal: `<path ${stroke} d="M7 3.5h8l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path ${stroke} d="M15 3.5V8h4M8 12h8M8 16h5"/>`,
   };
   return svg(`<svg viewBox="0 0 24 24" aria-hidden="true">${paths[name] || ""}</svg>`);
 }

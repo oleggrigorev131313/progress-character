@@ -33,6 +33,7 @@ export async function renderSettings() {
       "ul",
       { class: "rules" },
       el("li", { text: `Доход, и активный и пассивный: ${XP.incomePer100} XP за каждые 100 ₽. 50 000 ₽ = 500 XP.` }),
+      el("li", { text: `Дневник: ценное действие ${XP.journalValuable} XP, позитивная мысль ${XP.journalPositive} XP, инсайт ${XP.journalInsight} XP. Доход и тренировка из заметки идут по своим правилам.` }),
       el("li", { text: `Тренировка: ${XP.workoutBase} XP и ${XP.per10min} XP за каждые 10 минут, не больше +${XP.per10minCap}.` }),
       el("li", { text: `Новая книга: ${XP.bookAdded} XP. Прочитанная книга: ещё ${XP.bookFinished} XP.` }),
       el("li", { text: `Новая цель: ${XP.goalAdded} XP. Выполненная цель: ещё ${XP.goalCompleted} XP.` }),

@@ -5,6 +5,9 @@ import { renderFinance } from "./ui/finance.js";
 import { renderGrowth } from "./ui/growth.js";
 import { renderHistory } from "./ui/history.js";
 import { renderHome } from "./ui/home.js";
+import { renderJournal } from "./ui/journal.js";
+import { renderCapture } from "./ui/capture.js";
+import { renderQuick } from "./ui/quick.js";
 import { renderSettings } from "./ui/settings.js";
 import { el } from "./ui/dom.js";
 import { icon } from "./ui/icons.js";
@@ -16,6 +19,8 @@ const routes = {
   "/growth": renderGrowth,
   "/history": renderHistory,
   "/analytics": renderAnalytics,
+  "/journal": renderJournal,
+  "/quick": renderQuick,
   "/settings": renderSettings,
 };
 
@@ -25,6 +30,8 @@ const titles = {
   "/growth": "Саморазвитие",
   "/history": "Прогресс",
   "/analytics": "Аналитика",
+  "/journal": "Дневник",
+  "/quick": "Быстрая заметка",
   "/settings": "Настройки",
 };
 
@@ -36,6 +43,7 @@ const nav = [
   ["/growth?tab=books", "Книги", "book"],
   ["/growth?tab=workouts", "Тренировки", "dumbbell"],
   ["/analytics", "Аналитика", "chart"],
+  ["/journal", "Дневник", "journal"],
   ["/settings", "Настройки", "gear"],
 ];
 
@@ -67,9 +75,29 @@ menu.replaceChildren(svgMenu());
 const topbar = el("header", { class: "topbar" }, menu, el("p", { class: "topbar-title", text: "Прокачка" }));
 const outlet = el("div", { id: "outlet" });
 const voice = el("section", { class: "voice-card", "aria-label": "Голосовой ввод" });
+const quickSheet = el("div", { class: "quick-sheet" });
+quickSheet.hidden = true;
+const quickFab = el("button", { class: "quick-fab", type: "button", "aria-label": "Быстрая заметка" }, icon("mic"));
+quickFab.addEventListener("click", () => {
+  if (!quickSheet.hidden) {
+    quickSheet.querySelector(".capture")?.stopCapture?.();
+    quickSheet.hidden = true;
+    quickSheet.replaceChildren();
+    return;
+  }
+  const capture = renderCapture({ autoStart: true });
+  const close = el("button", { class: "text-btn", type: "button" }, "Закрыть");
+  close.addEventListener("click", () => {
+    capture.stopCapture?.();
+    quickSheet.hidden = true;
+    quickSheet.replaceChildren();
+  });
+  quickSheet.replaceChildren(el("div", { class: "quick-sheet-card" }, el("p", { class: "preview-kicker", text: "Дневник" }), close, capture));
+  quickSheet.hidden = false;
+});
 const column = el("div", { class: "column" }, topbar, outlet, voice);
 app.className = "shell";
-app.append(backdrop, sidebar, column);
+app.append(backdrop, sidebar, column, quickFab, quickSheet);
 mountVoice(voice);
 
 let renderToken = 0;
@@ -86,6 +114,7 @@ async function render() {
     else link.removeAttribute("aria-current");
   }
   document.title = `${titles[path] || "Прокачка"} — Прокачка персонажа`;
+  quickFab.hidden = path === "/quick";
   outlet.replaceChildren(el("p", { class: "loading", text: "Загрузка…" }));
   const page = routes[path];
   const node = page ? await page() : notFound();
@@ -166,5 +195,9 @@ document.addEventListener("keydown", (event) => {
     document.querySelector("#voice-input")?.focus();
   }
 });
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}
 
 render();
