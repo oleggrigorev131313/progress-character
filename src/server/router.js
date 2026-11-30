@@ -3,6 +3,7 @@ import { namesMatch, textMatches } from "../shared/text.js";
 import { monthBounds, samaraMonth, samaraToday, shiftMonth, TIMEZONE } from "../shared/time.js";
 import { levelFromXp, XP, xpForIncome, xpForWorkout } from "../shared/xp.js";
 import { assertPin } from "./auth.js";
+import { handleJournal } from "./journal.js";
 import { httpError, json, nowIso, readJson } from "./http.js";
 import {
   cleanAmount,
@@ -467,6 +468,7 @@ async function route(request, env) {
     await db.prepare("SELECT 1 AS ok").first();
     return json({ ok: true, timezone: TIMEZONE });
   }
+  if (path === "/api/journal" || path.startsWith("/api/journal/")) return handleJournal(request, env, db);
   if (path === "/api/summary" && method === "GET") return json(await summary(db));
   if (path === "/api/xp" && method === "GET") {
     const limit = Math.min(200, Math.max(1, Number(url.searchParams.get("limit")) || 80));

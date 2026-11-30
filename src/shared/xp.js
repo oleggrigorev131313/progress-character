@@ -8,6 +8,9 @@ export const XP = {
   bookFinished: 100,
   goalAdded: 10,
   goalCompleted: 80,
+  journalValuable: 8,
+  journalPositive: 4,
+  journalInsight: 6,
 };
 
 /** XP required to advance from `level` to the next one: 100, 150, 200, … */

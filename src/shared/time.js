@@ -8,6 +8,7 @@ export function samaraParts(date = new Date()) {
     day: "2-digit",
     hour: "2-digit",
     minute: "2-digit",
+    second: "2-digit",
     hourCycle: "h23",
   });
   const parts = Object.fromEntries(fmt.formatToParts(date).map((part) => [part.type, part.value]));
@@ -19,7 +20,29 @@ export function samaraParts(date = new Date()) {
     day: Number(parts.day),
     hour,
     minute: Number(parts.minute),
+    second: Number(parts.second),
   };
+}
+
+export function samaraStamp(date = new Date()) {
+  const parts = samaraParts(date);
+  const pad = (value) => String(value).padStart(2, "0");
+  return `${parts.year}-${pad(parts.month)}-${pad(parts.day)}T${pad(parts.hour)}:${pad(parts.minute)}:${pad(parts.second)}+04:00`;
+}
+
+export function isSamaraStamp(value) {
+  return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+04:00$/.test(String(value || ""));
+}
+
+export function stampDate(stamp) {
+  return String(stamp || "").slice(0, 10);
+}
+
+export function weekStartISO(iso) {
+  const [year, month, day] = iso.split("-").map(Number);
+  const weekday = new Date(Date.UTC(year, month - 1, day)).getUTCDay();
+  const delta = weekday === 0 ? -6 : 1 - weekday;
+  return addDaysISO(iso, delta);
 }
 
 export function formatISODate({ year, month, day }) {
