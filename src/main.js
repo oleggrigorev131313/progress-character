@@ -92,7 +92,12 @@ quickFab.addEventListener("click", () => {
     quickSheet.hidden = true;
     quickSheet.replaceChildren();
   });
-  quickSheet.replaceChildren(el("div", { class: "quick-sheet-card" }, el("p", { class: "preview-kicker", text: "Дневник" }), close, capture));
+  quickSheet.replaceChildren(el(
+    "div",
+    { class: "quick-sheet-card" },
+    el("div", { class: "quick-sheet-bar" }, el("p", { class: "preview-kicker", text: "Дневник" }), close),
+    capture,
+  ));
   quickSheet.hidden = false;
 });
 const column = el("div", { class: "column" }, topbar, outlet, voice);

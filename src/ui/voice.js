@@ -16,10 +16,10 @@ const PATHS = {
 export function mountVoice(dock) {
   const preview = el("div", { id: "voice-preview", class: "preview" });
   preview.hidden = true;
-  const input = el("input", {
+  const input = el("textarea", {
     id: "voice-input",
     class: "voice-input",
-    type: "text",
+    rows: "1",
     placeholder: "Нажми и говори…",
     autocomplete: "off",
     "aria-label": "Команда",
@@ -40,13 +40,14 @@ export function mountVoice(dock) {
   let committed = "";
 
   input.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
+    if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault();
       openPreview(input.value);
     } else if (event.key === "Escape") {
       closePreview();
     }
   });
+  input.addEventListener("input", syncTranscript);
 
   mic.addEventListener("click", () => {
     const Ctor = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -69,6 +70,7 @@ export function mountVoice(dock) {
           else interim += piece;
         }
         input.value = `${committed}${sessionFinal}${interim}`.replace(/\s+/g, " ").trim();
+        syncTranscript();
       };
       recognition.onerror = (event) => {
         if (event.error === "not-allowed") {
@@ -118,11 +120,21 @@ export function mountVoice(dock) {
     }
   });
 
+  function syncTranscript() {
+    input.style.height = "64px";
+    const maxHeight = Number.parseFloat(getComputedStyle(input).maxHeight);
+    const needed = Math.max(input.scrollHeight, 64);
+    const cap = Number.isFinite(maxHeight) ? maxHeight : needed;
+    input.style.height = `${Math.min(needed, cap)}px`;
+    input.scrollTop = input.scrollHeight;
+  }
+
   function paintMic() {
     mic.classList.toggle("is-live", listening);
     mic.setAttribute("aria-pressed", listening ? "true" : "false");
     mic.setAttribute("aria-label", listening ? "Остановить запись" : "Голосовой ввод");
     dock.classList.toggle("is-listening", listening);
+    if (listening) syncTranscript();
   }
 
   function closePreview() {
